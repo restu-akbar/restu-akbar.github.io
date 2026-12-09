@@ -18,10 +18,19 @@ export const TABLES = {
   experience: {
     fields: {
       title: TEXT_FIELDS, company: TEXT_FIELDS, yearsActive: TEXT_FIELDS,
-      link: TEXT_FIELDS, information: JSON_FIELDS, status: TEXT_FIELDS,
+      link: TEXT_FIELDS, information: JSON_FIELDS, kind: TEXT_FIELDS, status: TEXT_FIELDS,
     },
     required: ["title"],
     order: "id DESC",
+  },
+  case_studies: {
+    fields: {
+      title: TEXT_FIELDS, tag: TEXT_FIELDS, badges: JSON_FIELDS, context: TEXT_FIELDS,
+      problem: TEXT_FIELDS, built: JSON_FIELDS, runs: JSON_FIELDS, outcome: JSON_FIELDS,
+      tech: JSON_FIELDS, status: TEXT_FIELDS,
+    },
+    required: ["title"],
+    order: "id ASC",
   },
   skills: {
     fields: { title: TEXT_FIELDS, items: JSON_FIELDS },
@@ -35,6 +44,7 @@ const snake = (k) => k.replace(/[A-Z]/g, (c) => "_" + c.toLowerCase());
 export function rowToApi(table, row) {
   const out = { id: row.id };
   for (const [field, kind] of Object.entries(TABLES[table].fields)) {
+    if (!(snake(field) in row)) continue; // column not migrated yet
     const raw = row[snake(field)];
     out[field] = kind === JSON_FIELDS ? JSON.parse(raw || "[]") : raw ?? "";
   }
@@ -55,13 +65,15 @@ export async function loadSettings(db) {
 
 // Same shape as src/content/index.js exports, so the React app can swap sources.
 export async function loadContent(db) {
-  const [projects, experience, skills, settings] = await Promise.all([
+  const [projects, caseStudies, experience, skills, settings] = await Promise.all([
     listRows(db, "projects"),
+    // Older databases may not have run migrations/0002 yet: the site still works without case studies.
+    listRows(db, "case_studies").catch(() => []),
     listRows(db, "experience"),
     listRows(db, "skills"),
     loadSettings(db),
   ]);
-  return { settings, skills, experience, projects };
+  return { settings, skills, experience, projects, caseStudies };
 }
 
 export class ValidationError extends Error {}
@@ -88,6 +100,9 @@ export function validate(table, body, { partial = false } = {}) {
       if (typeof v !== "string" || v.length > 20000) throw new ValidationError(`${field} must be a string`);
       if (field === "status" && !["draft", "published"].includes(v)) {
         throw new ValidationError("status must be draft or published");
+      }
+      if (field === "kind" && !["work", "education"].includes(v)) {
+        throw new ValidationError("kind must be work or education");
       }
       clean[field] = v;
     }

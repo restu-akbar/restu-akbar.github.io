@@ -49,6 +49,31 @@ npm run deploy:site
 
 The Worker verifies the Access JWT itself and fails closed if either value is missing, so a wrong Access policy cannot expose writes.
 
+## Content added by the FDE redesign (migration 0002)
+
+Everything the new sections show comes from D1, nothing is hardcoded in the React app:
+
+| Section | Source |
+|---|---|
+| Proof bar, "What I do" pillars, SEO meta | `settings.proof`, `settings.pillars`, `settings.seo` |
+| Case studies | new table `case_studies` (admin: *Case studies*) |
+| Experience highlights / education row | `experience.information` (first 3 shown) and new column `experience.kind` |
+| Stack groups | `skills` |
+| Project filter | `projects.category` (now a type: AI, Backend & API, Mobile, Infra, Other) |
+
+`pages/functions/_middleware.js` injects `settings.seo` into the HTML for crawlers and link previews.
+Text starting with `TODO(restu)` stays in the database (visible in the admin) and is never rendered publicly.
+
+Apply to production by hand, after reviewing both files (this never runs from CI):
+
+```sh
+npx wrangler d1 export restu-akbar-cms --remote --output backup-before-fde.sql
+npx wrangler d1 execute restu-akbar-cms --remote --file migrations/0002_case_studies.sql   # once only (ADD COLUMN is not repeatable)
+npx wrangler d1 execute restu-akbar-cms --remote --file seed/0002_fde_content.sql          # safe to repeat, never deletes rows
+```
+
+Locally: `npm run db:migrate2:local && npm run db:fde:local`.
+
 ## Automatic deploys (GitHub Actions)
 
 `.github/workflows/deploy.yml` runs on every push to `main` (and builds/checks on pull requests):
