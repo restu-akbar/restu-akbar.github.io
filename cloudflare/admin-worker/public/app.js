@@ -323,7 +323,7 @@ const COLLECTIONS = {
       { title: "Basics", fields: [
         { k: "title", required: true, placeholder: "e.g. Billing dashboard for a water utility" },
         { k: "status", t: "status" },
-        { k: "category", t: "tags", label: "Categories", help: "Used for the filter buttons on the site, like Laravel or Kotlin.", suggest: true, placeholder: "Add a category, press Enter" },
+        { k: "category", t: "tags", label: "Categories", help: "Project type, used for the filter buttons: AI, Backend & API, Mobile, Infra or Other.", suggest: true, placeholder: "Add a category, press Enter" },
       ] },
       { title: "Description", fields: [
         { k: "description", t: "textarea", rows: 6, help: "A short story: what problem it solved and for whom." },
@@ -340,11 +340,36 @@ const COLLECTIONS = {
       ] },
     ],
   },
+  case_studies: {
+    label: "Case studies", singular: "case study",
+    intro: "The big featured stories: context, problem, what you built, how it runs, outcome. Lines starting with TODO(restu) are hidden on the site until you replace them.",
+    name: (r) => r.title, sub: (r) => r.tag || "",
+    blank: { title: "", tag: "", badges: [], context: "", problem: "", built: [], runs: [], outcome: [], tech: [], status: "draft" },
+    required: ["title"],
+    sections: [
+      { title: "Basics", fields: [
+        { k: "title", required: true, placeholder: "e.g. Permission-aware RAG on the client's own servers" },
+        { k: "status", t: "status" },
+        { k: "tag", label: "Label", help: "Small mono label, e.g. “RAG · On-premises”.", placeholder: "Domain · Type" },
+        { k: "badges", t: "tags", label: "Status badges", help: "e.g. live, in production, on-prem.", placeholder: "Add a badge, press Enter" },
+      ] },
+      { title: "Story", fields: [
+        { k: "context", t: "textarea", rows: 3, help: "Who and where. Anonymise if needed." },
+        { k: "problem", t: "textarea", rows: 4, help: "What was actually wrong or missing." },
+        { k: "built", t: "list", label: "What I built", addLabel: "Add a point", rows: 2 },
+        { k: "runs", t: "list", label: "How it runs", help: "Hosting, deployment, monitoring, who operates it.", addLabel: "Add a point", rows: 2 },
+        { k: "outcome", t: "list", label: "Outcome", help: "Only results you can stand behind. Start a line with TODO(restu) to hold a place without publishing it.", addLabel: "Add a result", rows: 2 },
+      ] },
+      { title: "Technology", fields: [
+        { k: "tech", t: "tags", label: "Tech", placeholder: "Add a technology, press Enter" },
+      ] },
+    ],
+  },
   experience: {
     label: "Experience", singular: "role",
     intro: "Your work history timeline.",
     name: (r) => r.title, sub: (r) => [r.company, r.yearsActive].filter(Boolean).join(" · "),
-    blank: { title: "", company: "", yearsActive: "", link: "", information: [], status: "draft" },
+    blank: { title: "", company: "", yearsActive: "", link: "", information: [], kind: "work", status: "draft" },
     required: ["title"],
     sections: [
       { title: "Role", fields: [
@@ -352,10 +377,11 @@ const COLLECTIONS = {
         { k: "company" },
         { k: "yearsActive", label: "Period", placeholder: "e.g. February 2026 - Present" },
         { k: "link", label: "Company website", placeholder: "https://" },
+        { k: "kind", label: "Type", help: "work, or education (shown as a small line at the end instead of a job).", placeholder: "work" },
         { k: "status", t: "status" },
       ] },
       { title: "Highlights", fields: [
-        { k: "information", t: "list", label: "What you did here", help: "Newest roles appear first on the site.", addLabel: "Add a highlight", rows: 3 },
+        { k: "information", t: "list", label: "What you did here", help: "Newest roles appear first. The first three show by default, the rest are under “more”, so lead with results.", addLabel: "Add a highlight", rows: 3 },
       ] },
     ],
   },
@@ -394,6 +420,32 @@ const SETTINGS_PAGES = {
         { k: "capabilities", t: "repeat", label: "What you take on", itemLabel: "Card", help: "The row of short cards under the headline.", item: PAIR },
       ] }] },
     ],
+  },
+  proof: {
+    label: "Proof bar", keys: ["proof"],
+    intro: "The short strip of facts under the headline (3–4 items). An item whose value starts with TODO(restu) is hidden on the site.",
+    sections: [{ title: "Items", fields: [{ k: "proof", t: "group", fields: [
+      { k: "items", t: "repeat", label: "Facts", itemLabel: "Fact", help: "Give either a Value, or a Since date (YYYY-MM) to show years automatically.", item: [
+        { k: "value", help: "e.g. Cloud + on-prem" }, { k: "since", label: "Since (YYYY-MM)", placeholder: "2025-06" }, { k: "label" }] },
+    ] }] }],
+  },
+  pillars: {
+    label: "What I do", keys: ["pillars"],
+    intro: "The three pillars: Discover, Build, Run.",
+    sections: [{ title: "Section", fields: [{ k: "pillars", t: "group", fields: [
+      { k: "eyebrow" }, { k: "title", label: "Section title" },
+      { k: "intro", t: "textarea", rows: 2 },
+      { k: "items", t: "repeat", label: "Pillars", itemLabel: "Pillar", item: [{ k: "key", label: "Short name", help: "Discover, Build or Run" }, { k: "title" }, { k: "text", t: "textarea", rows: 4 }] },
+    ] }] }],
+  },
+  seo: {
+    label: "Search & sharing", keys: ["seo"],
+    intro: "Browser tab title, search description and link-preview image.",
+    sections: [{ title: "Meta", fields: [{ k: "seo", t: "group", fields: [
+      { k: "title", label: "Page title" },
+      { k: "description", t: "textarea", rows: 3 },
+      { k: "ogImage", label: "Preview image path", help: "e.g. /media/profil-clean.jpg" },
+    ] }] }],
   },
   approach: {
     label: "How I work", keys: ["approach"],
@@ -658,6 +710,7 @@ async function showSettingsPage(id) {
 const NAV = [
   { id: "overview", label: "Overview" },
   { group: "Content" },
+  { id: "case_studies", label: "Case studies" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
