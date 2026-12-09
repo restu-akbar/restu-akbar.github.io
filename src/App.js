@@ -4,6 +4,9 @@ import Sidebar from './components/sidebar/Sidebar';
 import Home from './components/home/Home';
 import About from './components/about/About';
 import Services from './components/services/Services';
+import Pillars from './components/pillars/Pillars';
+import CaseStudies from './components/casestudies/CaseStudies';
+import Stack from './components/stack/Stack';
 import Resume from './components/resume/Resume';
 import Portfolio from './components/portfolio/Portfolio';
 import Contact from './components/contact/Contact';
@@ -28,12 +31,16 @@ function App() {
     return (
         <ContentProvider>
         <div className="app" data-theme={theme}>
+            <a className="skip-link" href="#main">Skip to content</a>
             <Sidebar theme={theme} switchTheme={switchTheme} />
-            <main>
+            <main id="main">
                 <Home />
+                <Pillars />
+                <CaseStudies />
                 <Services />
                 <Portfolio />
                 <Resume />
+                <Stack />
                 <About />
                 <Contact theme={theme} />
             </main>

@@ -47,11 +47,12 @@ const mergeSettings = (live) => {
   return merged;
 };
 
-export const normalize = ({ settings: liveSettings, skills, experience, projects }) => ({
+export const normalize = ({ settings: liveSettings, skills, experience, projects, caseStudies = [] }) => ({
   // Keys missing from live data (e.g. cv before it was first saved) fall back to the bundled ones.
   settings: mergeSettings(liveSettings),
   skills,
   experience: published(experience),
+  caseStudies: published(caseStudies),
   projects: published(projects).map(({ cover, gallery = [], ...p }) => ({
     ...p,
     image: resolveImage(cover),
@@ -60,7 +61,7 @@ export const normalize = ({ settings: liveSettings, skills, experience, projects
 });
 
 // Content shipped inside the bundle. Always available, used first and as fallback.
-export const bundled = normalize({ settings, skills, experience, projects });
+export const bundled = normalize({ settings, skills, experience, projects, caseStudies: [] });
 
 const isValid = (d) =>
   d &&
@@ -87,3 +88,9 @@ export async function fetchContent(url = process.env.REACT_APP_CONTENT_URL || "/
 
 export const content = bundled;
 export default content;
+
+// "TODO(restu): ..." text is a placeholder kept in the database (visible in the admin) so it gets
+// filled in. It is stripped before rendering, whether it is a whole line or trails a sentence.
+export const isTodo = (v) => typeof v === "string" && /^\s*TODO/i.test(v);
+export const strip = (v) => (typeof v === "string" ? v.replace(/\s*TODO\(restu\)[^]*$/i, "").trim() : v);
+export const real = (list = []) => list.map(strip).filter(Boolean);
