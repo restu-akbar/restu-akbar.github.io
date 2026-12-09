@@ -30,12 +30,9 @@
 .home__lead { color: var(--muted); font-size: var(--t-md); max-width: 36em; }
 .home__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 
-/* Duotone: grayscale + warm multiply tint, which also neutralises the green backdrop. */
-.home__photo { border: 1px solid var(--rule); border-radius: var(--r-3); isolation: isolate; overflow: hidden; position: relative; background: var(--bg-2); }
-.home__photo img { aspect-ratio: 1; filter: grayscale(1) contrast(1.12) brightness(1.05); object-fit: cover; object-position: 50% 22%; transform: scale(1.18); transform-origin: 50% 30%; width: 100%; }
-.home__photo::after { background: var(--accent); content: ""; inset: 0; mix-blend-mode: multiply; opacity: .35; position: absolute; }
-[data-theme="dark"] .home__photo img { filter: grayscale(1) contrast(1.05) brightness(.85); }
-[data-theme="dark"] .home__photo::after { mix-blend-mode: soft-light; opacity: .55; }
+/* Natural colours: the green backdrop is keyed out of the image, so it sits on the card background. */
+.home__photo { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-3); overflow: hidden; }
+.home__photo img { aspect-ratio: 1; object-fit: cover; object-position: 50% 100%; width: 100%; }
 
 .proof {
   background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-3); display: grid;
