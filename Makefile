@@ -2,6 +2,11 @@ COMPOSE_FILE=./devops/dev-portfolio/docker-compose.yml
 SERVICE=app
 .PHONY: build
 
+# Build the site and serve it with the D1 content on http://<this-machine-ip>:8787 (reachable from other devices on the LAN).
+preview:
+	yarn build
+	cd cloudflare && npm run dev:site:lan
+
 up:
 	docker compose -f $(COMPOSE_FILE) up -d
 
