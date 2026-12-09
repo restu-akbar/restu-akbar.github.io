@@ -19,7 +19,7 @@
 .cv {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 14px;
+  border-radius: var(--r-3);
   box-shadow: var(--shadow);
   overflow: hidden;
 }
@@ -34,7 +34,7 @@
 .cv__icon {
   align-items: center;
   background: var(--accent-soft);
-  border-radius: 10px;
+  border-radius: var(--r-2);
   color: var(--accent);
   display: inline-flex;
   flex: none;

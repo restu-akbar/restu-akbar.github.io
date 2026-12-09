@@ -1,69 +1,19 @@
-.steps {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+/* Stepper: horizontal on desktop, vertical on mobile. Four steps never leave an orphan. */
+.steps { counter-reset: step; display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+.step { position: relative; padding-top: 3.1rem; }
+.step__node {
+  align-items: center; background: var(--bg); border: 1px solid var(--accent-text); border-radius: 50%; color: var(--accent-text);
+  display: inline-flex; font-size: .75rem; height: 2.4rem; justify-content: center; left: 0; position: absolute; top: 0; width: 2.4rem; z-index: 1;
 }
+/* connector to the next step */
+.step::before { background: var(--rule); content: ""; height: 1px; left: 2.4rem; position: absolute; right: -1.5rem; top: 1.2rem; }
+.step:last-child::before { display: none; }
+.step h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+.step p { color: var(--muted); font-size: .95rem; }
 
-.step {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  padding: 1.5rem;
-}
-
-.step__num {
-  color: var(--accent);
-  font-family: var(--mono);
-  display: block;
-  font-size: 0.8rem;
-  margin-bottom: 1rem;
-}
-
-.step h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.step p {
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.stack__title {
-  font-size: 1.25rem;
-  margin: 4rem 0 1rem;
-}
-
-.skills {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.skills__row {
-  align-items: baseline;
-  border-top: 1px solid var(--rule);
-  display: grid;
-  gap: 0.5rem 2rem;
-  grid-template-columns: 10rem minmax(0, 1fr);
-  padding-top: 0.9rem;
-}
-
-.skills__row dt {
-  color: var(--muted);
-}
-
-.skills__row dd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-@media (max-width: 560px) {
-
-  .skills__row {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 900px) {
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .step { padding: 0 0 2rem 3.4rem; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before { bottom: 0; height: auto; left: 1.2rem; right: auto; top: 2.4rem; width: 1px; }
 }

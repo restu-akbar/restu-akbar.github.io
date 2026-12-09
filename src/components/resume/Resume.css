@@ -1,68 +1,21 @@
-.jobs {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  display: grid;
-  padding: 0 1.75rem;
-}
+.jobs { border-top: 1px solid var(--rule); }
+.job { border-bottom: 1px solid var(--rule); display: grid; gap: .5rem 2rem; grid-template-columns: 13rem minmax(0, 1fr); padding: 1.6rem 0; }
+.job__years { align-items: flex-start; color: var(--muted); display: flex; flex-direction: column; gap: .5rem; padding-top: .3rem; }
+.job__title { font-size: 1.15rem; margin-bottom: .75rem; }
+.job__at { color: var(--muted); font-weight: 400; }
+.job__list { color: var(--body); display: grid; font-size: .95rem; gap: .45rem; max-width: 50em; }
+.job__list li { padding-left: 1.1rem; position: relative; }
+.job__list li::before { color: var(--accent-text); content: "›"; left: 0; position: absolute; }
 
-.job + .job {
-  border-top: 1px solid var(--rule);
-}
+.job__more { margin-top: .75rem; }
+.job__more summary { color: var(--accent-text); cursor: pointer; font-family: var(--mono); font-size: .8rem; list-style: none; width: fit-content; }
+.job__more summary::-webkit-details-marker { display: none; }
+.job__more summary::before { content: "+ "; }
+.job__more[open] summary::before { content: "− "; }
+.job__more .job__list { margin-top: .75rem; }
 
-.job {
-  display: grid;
-  gap: 0.5rem 2rem;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  padding: 1.75rem 0;
-}
+.edu { color: var(--muted); margin-top: 1.25rem; }
+.edu li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.edu__label { color: var(--accent-text); letter-spacing: .06em; text-transform: uppercase; }
 
-.job > *:not(.job__years) {
-  grid-column: 2;
-}
-
-.job__years {
-  color: var(--accent);
-  grid-row: 1 / span 2;
-  padding-top: 0.35rem;
-}
-
-.job__title {
-  font-size: 1.2rem;
-  margin-bottom: 0.75rem;
-}
-
-.job__list {
-  color: var(--muted);
-  display: grid;
-  font-size: 0.95rem;
-  gap: 0.4rem;
-  max-width: 48em;
-}
-
-.job__list li {
-  padding-left: 1.2rem;
-  position: relative;
-}
-
-.job__list li::before {
-  color: var(--accent);
-  content: "–";
-  left: 0;
-  position: absolute;
-}
-
-@media (max-width: 640px) {
-  .job {
-    grid-template-columns: 1fr;
-  }
-
-  .job > *:not(.job__years) {
-    grid-column: 1;
-  }
-
-  .job__years {
-    grid-row: auto;
-  }
-}
+@media (max-width: 720px) { .job { grid-template-columns: minmax(0, 1fr); } .job__years { flex-direction: row; align-items: center; } }

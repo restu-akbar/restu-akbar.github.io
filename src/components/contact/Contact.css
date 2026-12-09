@@ -6,7 +6,7 @@
 .contact__form {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 14px;
+  border-radius: var(--r-3);
   box-shadow: var(--shadow);
   display: grid;
   gap: 1.25rem;
@@ -64,3 +64,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+.contact__cta { margin-bottom: 2rem; max-width: 44em; }
+.contact__cta .contact__lead { color: var(--body); font-size: var(--t-md); margin-bottom: 1.25rem; }
+.contact__email { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem 1rem; }
+.contact__mail { border-bottom: 1px solid var(--accent-text); color: var(--ink); font-size: clamp(.95rem, 3.6vw, 1.15rem); overflow-wrap: anywhere; }
+.contact__or { color: var(--muted); margin-top: 1.25rem; }
+.sr-only { border: 0; clip: rect(0 0 0 0); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; white-space: nowrap; width: 1px; }
+.contact__form { border-radius: var(--r-3); box-shadow: none; }
+.contact__form-input { border-radius: var(--r-2); }
+.contact__form-input:focus { border-color: var(--accent-text); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
+.contact__form-div label { color: var(--body); }

@@ -1,11 +1,22 @@
 import React, { useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
-import emailjs from "@emailjs/browser";
+import { useContent } from "../../content/ContentContext";
 
 import "./Contact.css";
 import "react-toastify/dist/ReactToastify.css";
 
 const Contact = (props) => {
+    const { name: siteName, role, email: siteEmail } = useContent().settings;
+    const [copied, setCopied] = useState(false);
+    const copyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(siteEmail);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            window.location.href = `mailto:${siteEmail}`;
+        }
+    };
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [subject, setSubject] = useState("");
@@ -27,13 +38,13 @@ const Contact = (props) => {
             message,
         };
 
-        emailjs
-            .send(
+        import("@emailjs/browser")
+            .then(({ default: emailjs }) => emailjs.send(
                 process.env.REACT_APP_EMAILJS_SERVICE_ID,
                 process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
                 data,
                 process.env.REACT_APP_EMAILJS_PUBLIC_API
-            )
+            ))
             .then(
                 (result) => {
                     setLoading(false);
@@ -52,18 +63,26 @@ const Contact = (props) => {
     };
 
     return (
-        <section className="contact container section" id="contact">
-            <span className="section__eyebrow">Contact</span>
-            <h2 className="section__title">Tell me what you&apos;re trying to solve.</h2>
+        <section className="contact container section" id="contact" aria-labelledby="contact-title">
+            <span className="section__eyebrow">09 / Contact</span>
+            <h2 className="section__title" id="contact-title">Tell me what you&apos;re trying to solve.</h2>
 
             <div className="contact__container">
-                <p className="contact__lead">
-                    The quickest way to reach me is{" "}
-                    <a className="text-link" href="mailto:restu.akbar.03.04@gmail.com">
-                        restu.akbar.03.04@gmail.com
-                    </a>
-                    . A half-formed problem is fine. Or use the form below.
-                </p>
+                <div className="contact__cta">
+                    <p className="contact__lead">
+                        Bringing AI into a real workflow, or running something that has to stay up? A half-formed problem is fine.
+                    </p>
+                    {siteEmail && (
+                        <div className="contact__email">
+                            <a className="contact__mail mono" href={`mailto:${siteEmail}`}>{siteEmail}</a>
+                            <button type="button" className="btn btn--ghost" onClick={copyEmail}>
+                                {copied ? "Copied" : "Copy email"}
+                            </button>
+                            <span className="sr-only" role="status">{copied ? "Email copied to clipboard" : ""}</span>
+                        </div>
+                    )}
+                    <p className="contact__or mono">or send a note with the form</p>
+                </div>
 
                 <form onSubmit={submitHandler} className="contact__form">
                     <div className="contact__form-group">
@@ -128,7 +147,7 @@ const Contact = (props) => {
                 </form>
                 <ToastContainer position="bottom-right" theme={props.theme} />
             </div>
-            <p className="foot mono">© Restu Akbar · Forward deployed engineer</p>
+            <p className="foot mono">© {new Date().getFullYear()} {siteName} · {role}</p>
         </section>
     );
 };

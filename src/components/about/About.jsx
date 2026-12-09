@@ -29,12 +29,12 @@ const About = () => {
 
   return (
     <section className="about container section" id="about">
-      <span className="section__eyebrow">About</span>
-      <h2 className="section__title">A bit about me.</h2>
+      <span className="section__eyebrow">08 / About</span>
+      <h2 className="section__title">About me.</h2>
 
       <div className="about__body">
         <div className="about__text">
-          {settings.about.paragraphs.map((text) => (
+          {(settings.about?.paragraphs || []).map((text) => (
             <p key={text}>{text}</p>
           ))}
         </div>

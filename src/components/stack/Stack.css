@@ -1,0 +1,5 @@
+.skills { display: grid; gap: 0; border-bottom: 1px solid var(--rule); }
+.skills__row { align-items: baseline; border-top: 1px solid var(--rule); display: grid; gap: .6rem 2rem; grid-template-columns: 12rem minmax(0, 1fr); padding-block: 1.1rem; }
+.skills__row dt { color: var(--accent-text); letter-spacing: .06em; text-transform: uppercase; }
+.skills__row dd { display: flex; flex-wrap: wrap; gap: .4rem; }
+@media (max-width: 620px) { .skills__row { grid-template-columns: minmax(0, 1fr); } }
