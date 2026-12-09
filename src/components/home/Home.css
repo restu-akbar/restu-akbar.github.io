@@ -7,7 +7,7 @@
   background-size: 48px 48px;
   display: grid;
   gap: 1.5rem 4rem;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
   padding-block: clamp(2.5rem, 7vw, 5.5rem) 0;
   position: relative;
 }
@@ -30,9 +30,17 @@
 .home__lead { color: var(--muted); font-size: var(--t-md); max-width: 36em; }
 .home__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 
-/* Natural colours: the green backdrop is keyed out of the image, so it sits on the card background. */
-.home__photo { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-3); overflow: hidden; }
-.home__photo img { aspect-ratio: 1; object-fit: cover; object-position: 50% 100%; width: 100%; }
+/* Avatar: large round portrait, natural colours (green backdrop keyed out of the image). */
+.home__photo {
+  aspect-ratio: 1; background: radial-gradient(circle at 50% 35%, var(--bg-2), var(--surface));
+  border: 1px solid var(--rule); border-radius: 50%; justify-self: center; margin: 0;
+  overflow: hidden; position: relative; width: min(100%, 400px);
+  box-shadow: 0 0 0 8px var(--bg), 0 0 0 9px var(--accent), var(--shadow-lift);
+  transition: transform 300ms;
+}
+.home__photo:hover { transform: scale(1.02); }
+/* Slight zoom so head and shoulders fill the circle with room above the head. */
+.home__photo img { height: 100%; object-fit: cover; object-position: 50% 100%; transform: scale(1.05); transform-origin: 50% 100%; width: 100%; }
 
 .proof {
   background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-3); display: grid;
@@ -49,9 +57,11 @@
 @media (max-width: 880px) {
   .home { grid-template-columns: minmax(0, 1fr); }
   /* Text and CTAs first; the photo is a small badge beneath them. */
-  .home__photo { max-width: 150px; }
+  .home__photo { justify-self: start; margin: 12px; width: 150px; }
   .proof__item + .proof__item { border-left: 0; border-top: 1px solid var(--rule); }
 }
+@media (prefers-reduced-motion: reduce) { .home__photo { transition: none; } .home__photo:hover { transform: none; } }
+
 @media (min-width: 560px) and (max-width: 880px) {
   .proof__item + .proof__item { border-top: 0; border-left: 1px solid var(--rule); }
   .proof__item:nth-child(3) { border-left: 0; }

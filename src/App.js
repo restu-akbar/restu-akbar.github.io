@@ -7,6 +7,7 @@ import Services from './components/services/Services';
 import Pillars from './components/pillars/Pillars';
 import CaseStudies from './components/casestudies/CaseStudies';
 import Stack from './components/stack/Stack';
+import Cursor from './components/cursor/Cursor';
 import Resume from './components/resume/Resume';
 import Portfolio from './components/portfolio/Portfolio';
 import Contact from './components/contact/Contact';
@@ -31,6 +32,7 @@ function App() {
     return (
         <ContentProvider>
         <div className="app" data-theme={theme}>
+            <Cursor />
             <a className="skip-link" href="#main">Skip to content</a>
             <Sidebar theme={theme} switchTheme={switchTheme} />
             <main id="main">

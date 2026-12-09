@@ -1,0 +1,19 @@
+.cursor {
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  height: 34px;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transition: opacity 200ms, width 220ms, height 220ms, background-color 220ms, border-color 220ms;
+  width: 34px;
+  z-index: 9999;
+}
+.cursor.is-on { opacity: 1; }
+.cursor.is-link { background: var(--accent-soft); height: 56px; width: 56px; }
+.cursor.is-down { height: 24px; width: 24px; }
+.cursor.is-link.is-down { height: 44px; width: 44px; }
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor { display: none; } }
